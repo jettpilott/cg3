@@ -23,7 +23,7 @@ public class ObjWriter {
 
         StringBuilder result = new StringBuilder();
 
-        // Записываем вершины
+        // вершины
         for (Vector3f vertex : model.vertices) {
             result.append("v ")
                     .append(vertex.getX()).append(" ")
@@ -31,14 +31,14 @@ public class ObjWriter {
                     .append(vertex.getZ()).append("\n");
         }
 
-        // Записываем текстурные координаты
+        // текстурные координаты
         for (Vector2f texture : model.textureVertices) {
             result.append("vt ")
                     .append(texture.getX()).append(" ")
                     .append(texture.getY()).append("\n");
         }
 
-        // Записываем нормали
+        // нормали
         for (Vector3f normal : model.normals) {
             result.append("vn ")
                     .append(normal.getX()).append(" ")
@@ -46,7 +46,7 @@ public class ObjWriter {
                     .append(normal.getZ()).append("\n");
         }
 
-        // Записываем полигоны
+        // полигоны
         for (Polygon polygon : model.polygons) {
 
             if (polygon == null) {

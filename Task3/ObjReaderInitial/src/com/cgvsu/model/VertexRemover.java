@@ -7,22 +7,9 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-/**
- * Класс для удаления вершин из 3D-модели.
- */
+
 public final class VertexRemover {
 
-    private VertexRemover() {
-    }
-
-    /**
-     * Удаляет указанные вершины и все полигоны,
-     * содержащие хотя бы одну из удаляемых вершин.
-     *
-     * @param source исходная модель
-     * @param indices индексы удаляемых вершин (с нуля)
-     * @return новая модель без выбранных вершин
-     */
     public static Model removeVertices(
             Model source,
             Collection<Integer> indices) {
@@ -34,7 +21,7 @@ public final class VertexRemover {
 
         Set<Integer> removed = new HashSet<>();
 
-        // Проверяем индексы удаляемых вершин
+        // находим индексы удаляемых вершин
         for (Integer index : indices) {
 
             if (index == null) {
@@ -53,7 +40,7 @@ public final class VertexRemover {
 
         Model result = new Model();
 
-        // Таблица перенумерации вершин
+        // таблица перенумерации вершин
         int[] remap = new int[vertexCount];
 
         int nextIndex = 0;
@@ -68,18 +55,16 @@ public final class VertexRemover {
             }
         }
 
-        // Сохраняем текстурные координаты и нормали
+        // сохраняем текстурные координаты и нормали
         result.textureVertices.addAll(source.textureVertices);
         result.normals.addAll(source.normals);
 
-        // Обрабатываем полигоны
         for (Polygon polygon : source.polygons) {
 
             if (polygon == null) {
                 throw new IllegalArgumentException(
                         "Model contains null polygon");
             }
-
 
             boolean touchesRemovedVertex = false;
 
@@ -100,13 +85,10 @@ public final class VertexRemover {
                 }
             }
 
-            // Если полигон содержит удаляемую вершину,
-            // полностью исключаем его из результата
             if (touchesRemovedVertex) {
                 continue;
             }
 
-            // Создаём новый полигон
             Polygon copy = new Polygon();
 
             ArrayList<Integer> mappedVertices = new ArrayList<>();
