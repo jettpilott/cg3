@@ -11,8 +11,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class VertexRemoverTest {
 
-    // Создание тестовой модели с пятью вершинами
-    // и двумя полигонами
     private Model createModel() {
 
         Model model = new Model();
@@ -27,21 +25,7 @@ class VertexRemoverTest {
         return model;
     }
 
-    // Вспомогательный метод создания полигона
-    private Polygon createPolygon(Integer... indices) {
 
-        Polygon polygon = new Polygon();
-
-        polygon.setVertexIndices(
-                new ArrayList<>(List.of(indices)));
-
-        polygon.setTextureVertexIndices(new ArrayList<>());
-        polygon.setNormalIndices(new ArrayList<>());
-
-        return polygon;
-    }
-
-    // 1. Проверяем удаление одной вершины
     @Test
     void removeSingleVertex() {
 
@@ -226,4 +210,20 @@ class VertexRemoverTest {
                 () -> VertexRemover.removeVertices(
                         model, List.of()));
     }
+
+
+    private Polygon createPolygon(Integer... indices) {
+
+        Polygon polygon = new Polygon();
+
+        polygon.setVertexIndices(
+                new ArrayList<>(List.of(indices)));
+
+        polygon.setTextureVertexIndices(new ArrayList<>());
+        polygon.setNormalIndices(new ArrayList<>());
+
+        return polygon;
+    }
+
+
 }
