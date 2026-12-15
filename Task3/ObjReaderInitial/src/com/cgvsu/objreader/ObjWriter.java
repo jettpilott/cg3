@@ -46,7 +46,6 @@ public class ObjWriter {
                     .append(normal.getZ()).append("\n");
         }
 
-        // полигоны
         for (Polygon polygon : model.polygons) {
 
             if (polygon == null) {
